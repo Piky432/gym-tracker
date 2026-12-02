@@ -58,6 +58,10 @@ src/
 - **Derived data isn't stored.** PRs, estimated 1RM, volume and weekly averages are computed from raw history, so editing a past workout can't leave stale numbers behind.
 - **Dates.** Calendar days are stored as local `yyyy-MM-dd` strings. Timestamps are epoch milliseconds. All date handling goes through `date-fns`.
 - **Drafts.** An in-progress workout is a `Workout` record with `status: 'draft'`, saved on every change so it survives the app being closed.
+- **Split rotation.** The suggested day is based on order, not weekday: it's the day after your last completed day from the active split. Rest days are slots in the rotation, and each calendar day you don't train uses up one upcoming rest slot (`lib/splitRotation.ts`).
+- **PR rules.** A set earns a 🏆 when it beats your history before that session on heaviest weight, best estimated 1RM (Epley; a 1-rep set counts at face value), or most reps at a weight you've lifted before. Only the first set in a session that beats a record is flagged, and an exercise's first-ever session never shows PRs (`lib/workoutStats.ts`).
+- **Logging.** Sets are prefilled from last session and count once you tick them. Editing a set's weight or reps carries the change down to later unticked sets that still had the old value. When you finish, you choose to save only the ticked sets or to tick everything.
+- **Rest timer.** The timer's end time is kept in localStorage so it survives a reload. It vibrates and beeps when rest is over; audio is unlocked on the tap that logs the set, so it works on iOS.
 - **Backups.** JSON export holds everything. Import is validated with zod and replaces all data in a single transaction, so a bad file can't leave the database half-written. CSV export produces `weights.csv` and `sets.csv` (one row per set).
 
 ## Build phases
@@ -66,5 +70,5 @@ src/
 2. ✅ Weight tracker: logging, weekly averages, trend and charts
 3. ✅ Macro calculator: profile, BMR/TDEE/macros with tests, goal comparison, linked to weight trend
 4. ✅ Workout tracker, part 1: exercise library, split builder (presets, drag-and-drop), rotation, logger with autosave
-5. Workout tracker, part 2: history, PRs, charts, rest timer, weekly summary
+5. ✅ Workout tracker, part 2: history (view/edit/delete), PRs with 🏆 badges, progress charts, rest timer, weekly summary
 6. Polish: dashboard, PWA install/offline, empty, loading and error states, accessibility

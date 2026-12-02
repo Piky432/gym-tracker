@@ -1,0 +1,70 @@
+# Gym Tracker
+
+A personal, offline-first fitness tracker for your phone: workout logging, a macro and calorie calculator, and a daily weight tracker. All data stays on your device, stored in IndexedDB.
+
+## Setup
+
+Requires Node 20 or newer (built with Node 24).
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+To try it on your phone over Wi-Fi during development:
+
+```bash
+npm run dev -- --host   # then open the "Network" URL on your phone
+```
+
+Installing it as a home-screen app needs HTTPS hosting. That's set up in Phase 6.
+
+## Scripts
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Vite dev server with hot reload |
+| `npm run build` | Type-check, then build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run typecheck` | `tsc -b` (strict mode, no emit) |
+| `npm run lint` | ESLint, where `any` is an error |
+| `npm test` | Vitest unit tests, run once |
+| `npm run test:watch` | Vitest in watch mode |
+
+Set `BASE_PATH=/sub/path/` when building for a host that serves the app from a sub-path, such as GitHub Pages.
+
+## Architecture
+
+```
+src/
+  app/            Router (hash-based), Layout, bottom tab bar
+  components/ui/  Design-system pieces: Button, Card, Field, Dialog, SegmentedControl, States, Toast, Icons
+  features/       One folder per tab: home, workouts, nutrition, weight, settings
+  lib/            Pure calculation logic with unit tests next to each file (*.test.ts)
+  data/
+    types.ts            Domain models (all stored in metric: kg, cm)
+    repositories.ts     Repository interfaces, the only way the UI touches storage
+    dexie/              IndexedDB implementation (Dexie) and its tests (fake-indexeddb)
+    seed/               Default exercise library
+    backup.ts           JSON import validation (zod) and CSV export
+    index.ts            Composition root, where the backend is chosen
+  hooks/          useLive (subscribes to repository queries), SettingsProvider/useSettings
+```
+
+### Key decisions
+
+- **Repository pattern.** UI code imports `repos` from `@/data` and never imports Dexie directly. Each repository returns a `Live<T>`, a minimal observable that the `useLive` hook subscribes to, so screens update automatically when data changes. To move to Supabase, implement the interfaces in `data/repositories.ts` and swap the factory in `data/index.ts`.
+- **Metric storage.** Weights are stored in kg and heights in cm. `lib/units.ts` converts only at the display and input boundary, so switching units never rewrites data.
+- **Derived data isn't stored.** PRs, estimated 1RM, volume and weekly averages are computed from raw history, so editing a past workout can't leave stale numbers behind.
+- **Dates.** Calendar days are stored as local `yyyy-MM-dd` strings. Timestamps are epoch milliseconds. All date handling goes through `date-fns`.
+- **Drafts.** An in-progress workout is a `Workout` record with `status: 'draft'`, saved on every change so it survives the app being closed.
+- **Backups.** JSON export holds everything. Import is validated with zod and replaces all data in a single transaction, so a bad file can't leave the database half-written. CSV export produces `weights.csv` and `sets.csv` (one row per set).
+
+## Build phases
+
+1. ✅ Foundation: setup, routing, data layer, settings, export/import
+2. Weight tracker
+3. Macro calculator
+4. Workout tracker, part 1: library, split builder, logging
+5. Workout tracker, part 2: history, PRs, charts, rest timer, weekly summary
+6. Polish: dashboard, PWA install/offline, empty, loading and error states, accessibility

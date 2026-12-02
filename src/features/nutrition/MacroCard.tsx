@@ -7,8 +7,8 @@ import { FAT_PCT_RANGE, PROTEIN_G_PER_LB_RANGE, type NutritionPlan } from '@/lib
 import { kgToLb } from '@/lib/units';
 import { grams, kcal, pct } from './format';
 import { patchProfile } from './profileActions';
+import { MACRO_COLORS } from './macroColors';
 
-export const MACRO_COLORS = { protein: '#38bdf8', carbs: '#a3e635', fat: '#fbbf24' } as const;
 /** g per lb → g per kg (there are ~2.2046 lb in a kg). */
 const G_PER_KG_PER_G_PER_LB = kgToLb(1);
 

@@ -49,7 +49,7 @@ export function WeightLogForm({ compact, onSaved }: { compact?: boolean; onSaved
         <NumberField
           label="Weight"
           hideLabel={compact}
-          placeholder={`Today's weight (${weightUnit(units)})`}
+          placeholder={compact ? 'Weight' : `Today's weight (${weightUnit(units)})`}
           value={value}
           onValueChange={setValue}
           suffix={weightUnit(units)}

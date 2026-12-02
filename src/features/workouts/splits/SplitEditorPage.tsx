@@ -56,6 +56,7 @@ export function SplitEditorPage() {
   return (
     <>
       <BackLink to="/workouts/splits" label="Splits" />
+      <h1 className="sr-only">Edit split: {split.name}</h1>
       <div className="flex flex-col gap-4 pt-2">
         <Card className="flex flex-col gap-3">
           <TextInput label="Split name" value={split.name} onChange={(e) => update((s) => ({ ...s, name: e.target.value }))} maxLength={40} />

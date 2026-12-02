@@ -29,6 +29,7 @@ const profileSchema = z.object({
   cutRate: z.enum(['mild', 'moderate', 'aggressive']),
   bulkRate: z.enum(['lean', 'standard']),
   bodyFatPct: z.number().min(1).max(70).optional(),
+  bmrFormula: z.enum(['mifflin', 'katch']).optional(),
   proteinGPerLb: z.number().optional(),
   fatPct: z.number().optional(),
 });

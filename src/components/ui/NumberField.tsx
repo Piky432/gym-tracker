@@ -27,10 +27,11 @@ export function NumberField({
 }) {
   const id = useId();
   const [text, setText] = useState(value === null ? '' : String(value));
-  const [lastValue, setLastValue] = useState(value);
-  // Sync when the value changes from outside (not from our own typing).
-  if (value !== lastValue) {
-    setLastValue(value);
+  const [prevValue, setPrevValue] = useState(value);
+  // When the value prop changes, adopt it unless it already matches what's typed
+  // (so our own keystrokes, which propagate up and back down, never reset the caret).
+  if (value !== prevValue) {
+    setPrevValue(value);
     if (parseNumber(text) !== value) setText(value === null ? '' : String(value));
   }
 
@@ -48,9 +49,7 @@ export function NumberField({
           value={text}
           onChange={(e) => {
             setText(e.target.value);
-            const n = parseNumber(e.target.value);
-            setLastValue(n);
-            onValueChange(n);
+            onValueChange(parseNumber(e.target.value));
           }}
           onFocus={(e) => e.target.select()}
           className={cn(

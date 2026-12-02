@@ -152,3 +152,9 @@ export function trendTone(changeKg: number, goal: 'cut' | 'maintain' | 'bulk' | 
   const wantDown = goal === 'cut';
   return changeKg < 0 === wantDown ? 'good' : 'bad';
 }
+
+/** The 7-day moving average ending at the most recent weigh-in (null if no entries). */
+export function latestSevenDayAverage(entries: readonly DatedWeight[]): { date: ISODate; avgKg: number } | null {
+  const ma = movingAverage(entries, 7);
+  return ma.at(-1) ?? null;
+}

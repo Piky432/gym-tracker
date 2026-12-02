@@ -42,6 +42,8 @@ export interface Profile {
   cutRate: CutRate;
   bulkRate: BulkRate;
   bodyFatPct?: number;
+  /** Which BMR formula to use; Katch-McArdle needs body fat %. Defaults to Mifflin-St Jeor. */
+  bmrFormula?: 'mifflin' | 'katch';
   /** Optional overrides; when absent the goal-based defaults apply. */
   proteinGPerLb?: number;
   fatPct?: number;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   filterByRange,
+  latestSevenDayAverage,
   movingAverage,
   recentAverage,
   trendTone,
@@ -129,5 +130,15 @@ describe('trendTone', () => {
     expect(trendTone(0.5, 'maintain')).toBe('neutral');
     expect(trendTone(0.5, undefined)).toBe('neutral');
     expect(trendTone(0.01, 'cut')).toBe('neutral');
+  });
+});
+
+describe('latestSevenDayAverage', () => {
+  it('averages the 7 days ending at the latest entry, even if that was a while ago', () => {
+    expect(latestSevenDayAverage([])).toBeNull();
+    expect(latestSevenDayAverage([e('2026-10-01', 90), e('2026-11-01', 80), e('2026-11-04', 82)])).toEqual({
+      date: '2026-11-04',
+      avgKg: 81,
+    });
   });
 });

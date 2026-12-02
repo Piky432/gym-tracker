@@ -63,7 +63,7 @@ src/
 ## Build phases
 
 1. ✅ Foundation: setup, routing, data layer, settings, export/import
-2. Weight tracker
+2. ✅ Weight tracker: logging, weekly averages, trend and charts
 3. Macro calculator
 4. Workout tracker, part 1: library, split builder, logging
 5. Workout tracker, part 2: history, PRs, charts, rest timer, weekly summary

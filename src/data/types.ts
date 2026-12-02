@@ -138,6 +138,8 @@ export interface WorkoutExercise {
   exerciseId: string;
   sets: SetEntry[];
   note?: string;
+  /** Copied from the split template when the session was started, for display. */
+  target?: { sets: number; repMin: number; repMax: number };
 }
 
 export type WorkoutStatus = 'draft' | 'completed';

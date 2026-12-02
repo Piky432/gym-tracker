@@ -88,6 +88,9 @@ const workoutSchema = z.object({
       id,
       exerciseId: id,
       note: z.string().optional(),
+      target: z
+        .object({ sets: z.number().int().min(0), repMin: z.number().int().min(0), repMax: z.number().int().min(0) })
+        .optional(),
       sets: z.array(
         z.object({
           id,

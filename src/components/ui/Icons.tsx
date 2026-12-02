@@ -39,3 +39,19 @@ export const DownloadIcon = (p: P) => (
 export const UploadIcon = (p: P) => (
   <svg {...base(p)}><path d="M12 21V9M7 14l5-5 5 5M5 3h14" /></svg>
 );
+export const ChevronRightIcon = (p: P) => <svg {...base(p)}><path d="m9 6 6 6-6 6" /></svg>;
+export const ChevronLeftIcon = (p: P) => <svg {...base(p)}><path d="m15 6-6 6 6 6" /></svg>;
+export const ChevronDownIcon = (p: P) => <svg {...base(p)}><path d="m6 9 6 6 6-6" /></svg>;
+export const CheckIcon = (p: P) => <svg {...base(p)}><path d="M5 12.5 10 17 19 7" /></svg>;
+export const SearchIcon = (p: P) => (
+  <svg {...base(p)}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+);
+export const MoreIcon = (p: P) => (
+  <svg {...base(p)}><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>
+);
+export const SwapIcon = (p: P) => <svg {...base(p)}><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" /></svg>;
+export const ClockIcon = (p: P) => (
+  <svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+);
+export const PencilIcon = (p: P) => <svg {...base(p)}><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" /></svg>;
+export const XIcon = (p: P) => <svg {...base(p)}><path d="M6 6l12 12M18 6 6 18" /></svg>;

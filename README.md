@@ -65,6 +65,6 @@ src/
 1. ✅ Foundation: setup, routing, data layer, settings, export/import
 2. ✅ Weight tracker: logging, weekly averages, trend and charts
 3. ✅ Macro calculator: profile, BMR/TDEE/macros with tests, goal comparison, linked to weight trend
-4. Workout tracker, part 1: library, split builder, logging
+4. ✅ Workout tracker, part 1: exercise library, split builder (presets, drag-and-drop), rotation, logger with autosave
 5. Workout tracker, part 2: history, PRs, charts, rest timer, weekly summary
 6. Polish: dashboard, PWA install/offline, empty, loading and error states, accessibility
